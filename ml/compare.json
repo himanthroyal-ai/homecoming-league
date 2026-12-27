@@ -1,0 +1,149 @@
+{
+ "models": {
+  "Logistic regression": {
+   "brier_animals": 0.22733,
+   "brier_rescuers": 0.22518,
+   "ece_animals": 0.02936,
+   "ece_rescuers": 0.02391,
+   "auc": 0.6767,
+   "prauc": 0.65354,
+   "gap_single_listing": 0.04461,
+   "gain_vs_shipped_ci": [
+    -0.00584,
+    -0.0019
+   ]
+  },
+  "Random forest": {
+   "brier_animals": 0.22548,
+   "brier_rescuers": 0.22407,
+   "ece_animals": 0.01983,
+   "ece_rescuers": 0.02235,
+   "auc": 0.68057,
+   "prauc": 0.65804,
+   "gap_single_listing": 0.04387,
+   "gain_vs_shipped_ci": [
+    -0.00422,
+    -0.00134
+   ]
+  },
+  "Extra trees": {
+   "brier_animals": 0.2286,
+   "brier_rescuers": 0.22746,
+   "ece_animals": 0.02756,
+   "ece_rescuers": 0.02675,
+   "auc": 0.67177,
+   "prauc": 0.65127,
+   "gap_single_listing": 0.04791,
+   "gain_vs_shipped_ci": [
+    -0.0077,
+    -0.00411
+   ]
+  },
+  "XGBoost": {
+   "brier_animals": 0.22259,
+   "brier_rescuers": 0.22138,
+   "ece_animals": 0.02943,
+   "ece_rescuers": 0.02269,
+   "auc": 0.69302,
+   "prauc": 0.66874,
+   "gap_single_listing": 0.0409,
+   "gain_vs_shipped_ci": [
+    -0.00088,
+    0.0006
+   ]
+  },
+  "LightGBM (shipped)": {
+   "brier_animals": 0.22237,
+   "brier_rescuers": 0.22125,
+   "ece_animals": 0.02427,
+   "ece_rescuers": 0.01947,
+   "auc": 0.69168,
+   "prauc": 0.6674,
+   "gap_single_listing": 0.03811,
+   "gain_vs_shipped_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Forest + LightGBM blend": {
+   "brier_animals": 0.22284,
+   "brier_rescuers": 0.22152,
+   "ece_animals": 0.02101,
+   "ece_rescuers": 0.0218,
+   "auc": 0.69007,
+   "prauc": 0.66701,
+   "gap_single_listing": 0.04099,
+   "gain_vs_shipped_ci": [
+    -0.00099,
+    0.00047
+   ]
+  }
+ },
+ "calibration": {
+  "none (shipped)": {
+   "brier_animals": 0.22237,
+   "brier_rescuers": 0.22125,
+   "ece_animals": 0.02427,
+   "ece_rescuers": 0.01947,
+   "auc": 0.69168,
+   "prauc": 0.6674,
+   "gap_single_listing": 0.03811,
+   "gain_vs_shipped_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Platt": {
+   "brier_animals": 0.22252,
+   "brier_rescuers": 0.22121,
+   "ece_animals": 0.02416,
+   "ece_rescuers": 0.01731,
+   "auc": 0.69153,
+   "prauc": 0.6669,
+   "gap_single_listing": 0.03832,
+   "gain_vs_shipped_ci": [
+    -0.00013,
+    0.00011
+   ]
+  },
+  "Platt, dogs and cats apart": {
+   "brier_animals": 0.22252,
+   "brier_rescuers": 0.22129,
+   "ece_animals": 0.02426,
+   "ece_rescuers": 0.01889,
+   "auc": 0.69152,
+   "prauc": 0.66629,
+   "gap_single_listing": 0.03873,
+   "gain_vs_shipped_ci": [
+    -0.00022,
+    0.00015
+   ]
+  },
+  "Isotonic": {
+   "brier_animals": 0.22311,
+   "brier_rescuers": 0.22185,
+   "ece_animals": 0.02397,
+   "ece_rescuers": 0.02395,
+   "auc": 0.68637,
+   "prauc": 0.65851,
+   "gap_single_listing": 0.03788,
+   "gain_vs_shipped_ci": [
+    -0.00108,
+    -0.00017
+   ]
+  },
+  "Isotonic, dogs and cats apart": {
+   "brier_animals": 0.22347,
+   "brier_rescuers": 0.2226,
+   "ece_animals": 0.02844,
+   "ece_rescuers": 0.02107,
+   "auc": 0.68597,
+   "prauc": 0.65832,
+   "gap_single_listing": 0.03822,
+   "gain_vs_shipped_ci": [
+    -0.00179,
+    -0.00081
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homecoming League</title>
+<meta name="description" content="Pick a squad of rescue animals. Give only when one of them goes home.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Homecoming League</h1>
+  <nav aria-label="Sections">
+    <button data-tab="squad">Squad</button>
+    <button data-tab="season">Season</button>
+    <button data-tab="review">Review</button>
+    <button data-tab="ledger">Ledger</button>
+    <button data-tab="list">List an animal</button>
+    <button data-tab="sponsor">Sponsor</button>
+    <button data-tab="numbers">Numbers</button>
+  </nav>
+</header>
+<p class="demo">Demo: payments are simulated, no money moves. Animals are real past records with made-up names.</p>
+<main id="main" tabindex="-1"><p>Loading…</p></main>
+<footer>Animal records and training data: PetFinder.my Adoption Prediction dataset, credited to PetFinder.my.</footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>if (location.protocol === 'file:') document.getElementById('main').innerHTML = '<h2>Open this through the launcher</h2><p>Browsers block this page when it is opened as a file. In the project folder, run <b>python serve.py --open</b>.</p>';</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

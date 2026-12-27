@@ -1,0 +1,8 @@
+data/
+__pycache__/
+node_modules/
+*.zip
+*_Prompt*.md
+*_Master_Prompt_*.md
+submission/audit-report.md
+backup/
