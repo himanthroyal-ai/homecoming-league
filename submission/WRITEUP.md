@@ -36,7 +36,7 @@ We use 14,993 listings from the PetFinder.my Adoption Prediction dataset, credit
 
 **Split.** We held out 15% of rescuers: 2,366 animals from 840 people who never appear in training. A random split would have flattered our cross-validated AUC (0.70 instead of 0.69).
 
-**A mistake we fixed.** Our first model was too optimistic for individual rescuers, because large shelters dominated the data. We now give each listing less weight when its rescuer has many. In cross-validation, that cut the average rescuer's forecast error from 3.9 points too high to 1.6. We first noticed the problem on the held-out rescuers, so treat those scores as a fair check, not an untouched test.
+**A mistake we fixed.** Our first model was too optimistic for individual rescuers, because large shelters dominated the data. We now give each listing less weight when its rescuer has many. In cross-validation, that cut the average rescuer's forecast error from almost 4 points too high to under 2. We first noticed the problem on the held-out rescuers, so treat those scores as a fair check, not an untouched test.
 
 ## Results
 
@@ -66,7 +66,7 @@ The 95% interval for our AUC is 0.61 to 0.74. **One animal is hard to predict.**
 
 **The ledger.** Every pledge, claim, bill, payment and refund is added to one list and never edited. Each record is locked to the one before, so changes show up. Repeating a claim or payment does nothing. We tested failed payments, double clicks, two open tabs, refunds and edited records. In this demo the ledger lives in the visitor's browser. A live version must keep it on a server.
 
-**Abuse.** Paying on adoption gives rescuers a reason to report false ones. The first defence is that waiting never confirms a claim: an adopter or a reviewer must. The second is a statistical check comparing each rescuer's claims with the forecast. We tested it by adding made-up claims to real records. It caught 74% of rescuers who faked everything, but only 28% who faked half, and it wrongly flagged 6% of honest ones. So a flag only asks a person to look. The review desk never shows the forecast, because a low chance of adoption is not evidence of a lie.
+**Abuse.** Paying on adoption gives rescuers a reason to report false ones. The first defence is that waiting never confirms a claim: an adopter or a reviewer must. The second is a statistical check comparing each rescuer's claims with the forecast. We tested it by adding made-up claims to real records. It caught about three quarters of rescuers who faked everything, but only just over a quarter who faked half, and it wrongly flagged about 6% of honest ones. So a flag only asks a person to look. The review desk never shows the forecast, because a low chance of adoption is not evidence of a lie.
 
 **Before real money.** The system needs accounts, rescuer identity checks, real adopter messages and rate limits. PetFinder.my would also need to confirm whether the Securities Commission's 2025 rules for social fundraising platforms apply.
 
@@ -104,9 +104,9 @@ If it does, every animal that goes home helps feed one still waiting.
 
 ## Links
 
-- Live demo: [LIVE DEMO URL]
-- Notebook: [KAGGLE NOTEBOOK URL]
-- Code (MIT): [GITHUB URL]
+- Live demo: https://himanthroyal-ai.github.io/homecoming-league/
+- Notebook: https://www.kaggle.com/code/bondalakuntahimanth/homecoming-league-model
+- Code (MIT): https://github.com/himanthroyal-ai/homecoming-league
 - Video: [YOUTUBE URL]
 
 Built with help from Claude, an AI coding assistant.

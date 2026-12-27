@@ -8,12 +8,12 @@ Homecoming League lets supporters pick eight rescue animals and pledge a small a
 The app needs one thing from a model: **an honest probability that an animal goes home within 30 days**. That number sets the league points, the supporter's likely bill, the sponsor's budget and the false-claim check. This notebook trains the model, tests it, and exports the exact file the app runs.
 
 **Data:** PetFinder.my Adoption Prediction, credited to PetFinder.my. We do not use Pawpularity, photos, sentiment files or any live PetFinder.my data. The word "synthetic" below refers only to made-up fraud claims and random inputs for software tests.""")
-md("## 1. Setup\nThe three files below are the same ones in the project repository. It needs only a CPU. It took about 90 seconds on a 24-core laptop, so allow several minutes on Kaggle.")
+md("## 1. Setup\nThe three files below are the same ones in the project repository. It needs only a CPU. It took about 90 seconds on a 24-core laptop, so allow several minutes on Kaggle.\n\n**Library versions matter slightly.** The project site shows results from scikit-learn 1.9.0. Version 1.8 changed how `StratifiedGroupKFold` draws shuffled folds, so with an older version the cross-validation scores and the false-claim check move a little (for example, 73% instead of 74% of full fakers caught). In our runs the held-out results, squads, leagues and exported model were identical.")
 code("import os, sys, json, pathlib\nos.makedirs('app/ml', exist_ok=True); os.makedirs('app/web', exist_ok=True)")
 for f in ("train", "audit", "compare"):
     code(f"%%writefile app/ml/{f}.py\n" + (R / f"ml/{f}.py").read_text(encoding="utf-8"))
 code("""sys.path.insert(0, 'app/ml')
-import numpy as np, pandas as pd, matplotlib.pyplot as plt
+import numpy as np, pandas as pd, matplotlib.pyplot as plt, sklearn, lightgbm
 import train as T, audit as A, compare as K
 TAIL = 'petfinder-adoption-prediction/train/train.csv'   # exact patterns, so we never walk 174,000 image files
 hits = [p for base in ('/kaggle/input', os.environ.get('PETFINDER_DATA', '../data/csv')) for deep in ('', '*/', '*/*/') for p in pathlib.Path(base).glob(deep + TAIL)]
@@ -21,7 +21,7 @@ assert hits, 'Add the competition data to this notebook first.'
 CSV = str(hits[0]); d = pd.read_csv(CSV)
 BLUE, GREY, GOLD = '#1f5fa8', '#9aa5b1', '#c98a00'
 plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False, 'figure.dpi': 110})
-print(d.shape)""")
+print(d.shape, '| scikit-learn', sklearn.__version__, '| LightGBM', lightgbm.__version__)""")
 md("""## 2. What the label means
 `AdoptionSpeed` has five ordered classes: 0 same day, 1 days 1-7, 2 days 8-30, 3 days 31-90, 4 not adopted by day 100. "Home within 30 days" is therefore exactly classes 0, 1 and 2, with no extra mapping.
 
