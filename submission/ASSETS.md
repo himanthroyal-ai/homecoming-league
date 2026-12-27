@@ -44,9 +44,9 @@ Done on this computer:
 Still to do:
 - [x] Publish the code on GitHub and turn on Pages
 - [ ] Open the live link on another device and play one full season
-- [ ] Upload the notebook to Kaggle, attach the competition data, run all, make it public
+- [x] Upload the notebook to Kaggle, attach the competition data, run all, make it public
 - [ ] Record the video, upload it to YouTube, check it is under 3:00
 - [x] Confirm the 1.6% figure in the M+R Benchmarks 2026 report
-- [ ] Replace the four links in `WRITEUP.md`
+- [ ] Replace `[YOUTUBE URL]` in `WRITEUP.md` (the other three links are in)
 - [ ] Create the Kaggle Writeup, add media, attach the notebook, press Submit (drafts are not judged)
 - [ ] Keep the site online until winners are announced (expected April 30, 2027)
